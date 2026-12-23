@@ -13,11 +13,11 @@ I'm currently looking for **DevOps / SRE / Platform / Infrastructure** roles whe
 
 ## What I've Been Building
 
-### [Homelab](https://github.com/av1155/homelab) · Production-Grade SRE/DevOps Platform
+### [Homelab](https://github.com/av1155/homelab) · Highly Available Proxmox Cluster
 
-3-node Proxmox HA cluster and 6-node Kubernetes HA cluster, fully managed through GitOps. Argo CD and self-hosted GitHub Actions for CI/CD. Terraform, Ansible, and Packer for IaC. Zero-trust networking with HashiCorp Vault, Cloudflare Zero Trust, WireGuard, and NGINX ingress. Observability via Prometheus, Grafana, and Alertmanager. UPS-backed compute with automated DR: ZFS replication, scheduled zstd snapshot backups to NAS, and off-site backups to Cloudflare R2.
+3-node Proxmox cluster running about 100 Docker containers. The main services replicate with ZFS and start on another node automatically when one goes down, and the UPS shuts the lab down in order in a power outage and brings it back on its own. Ten Docker stacks deploy from GitHub through Portainer, with CI checks, daily image scans, tested backups and an off-site copy. I also built and ran a 6-node Kubernetes cluster on it with kubeadm, Longhorn, MetalLB and Argo CD.
 
-**RTO ≤ 3 min · RPO ~15 min · 29 stacks / 95 containers**
+**74-second failover · 7-minute recovery from a power outage · 10 of 10 containers restored from backup**
 
 ### [Houndarr](https://github.com/av1155/houndarr) · Automated Search Companion for *arr Apps
 
